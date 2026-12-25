@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: tubesave
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: JOB_TTL_SECONDS
+        value: "1800"
+      - key: MAX_CONCURRENT_JOBS
+        value: "3"
